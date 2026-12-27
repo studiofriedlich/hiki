@@ -127,10 +127,10 @@ const C = {
   key: 'hiki-assistent',   // Speicherplatz im Browser, muss pro Charakter anders sein
   hp: 20,                  // maximale Trefferpunkte
   hd: [3, '1d8'],          // Trefferwürfel: Anzahl, Wurf pro Würfel
-  dc: 12,                  // Zauber-SG, 0 = kann nicht zaubern
+  dc: 13,                  // Zauber-SG, 0 = kann nicht zaubern
   grapple: 10,             // SG beim Packen: 8 + Übungsbonus + Stärke
   speed: 9,                // Bewegung in Metern
-  stats: [['Armor Class', '14'], ['Spell save DC', '12'], ['Spell attack', '+4'], ['Initiative', '+1'], ['Speed', '9 m'], ['Passive Perc.', '14']]
+  stats: [['Armor Class', '14'], ['Spell save DC', '13'], ['Spell attack', '+5'], ['Initiative', '+1'], ['Speed', '9 m'], ['Passive Perc.', '15']]
 };
 
 // Alles zum Durchkreuzen, Reihenfolge = Anzeige. Zauberplätze heißen s1 bis s9. Trefferwürfel kommen automatisch dazu.
@@ -142,9 +142,9 @@ const TRACK = {
 
 const SPELLS = [
   { id:'cure', g:1, t:'a', n:'Cure Wounds', en:'Wunden heilen', r:'touch', d:'instant', sv:'none', c:'voice, gesture',
-    s:'Heals 2d8+2 for someone you touch.',
-    how:['Touch a person right next to you. You can also touch yourself.','Roll 2d8 and add 2. That is how many hit points they get back.'],
-    tip:'You can cast this in animal form. A bear that heals itself is hard to beat.', up:{ 2:'heals 4d8+2' } },
+    s:'Heals 2d8+3 for someone you touch.',
+    how:['Touch a person right next to you. You can also touch yourself.','Roll 2d8 and add 3. That is how many hit points they get back.'],
+    tip:'You can cast this in animal form. A bear that heals itself is hard to beat.', up:{ 2:'heals 4d8+3' } },
   { id:'fog', g:1, t:'a', k:1, n:'Fog Cloud', en:'Nebelwolke', r:'36 m, 6 m radius', d:'up to 1 hour', sv:'none', c:'voice, gesture',
     s:'Thick fog that nobody can see through.',
     how:['Choose a point in range. A ball of fog with a 6 m radius appears around it.','Nobody can see anything in the fog or through it. That includes you.','Strong wind blows the fog away.'],
@@ -155,7 +155,7 @@ const SPELLS = [
     tip:'Gets you over chasms, onto walls or out of a tight spot. Cast it before you turn into an animal.', up:{ 2:'2 creatures' } },
   { id:'friend', g:1, t:'a', n:'Animal Friendship', en:'Tierfreundschaft', r:'9 m', d:'24 hours', sv:'Wisdom', c:'voice, gesture, a bit of food',
     s:'An animal becomes friendly to you.',
-    how:['Choose an animal you can see.','It rolls Wisdom against 12.','Fail: it is charmed for 24 hours and does not attack you.','Success: nothing happens.','It ends early if you or your friends hurt the animal.'],
+    how:['Choose an animal you can see.','It rolls Wisdom against 13.','Fail: it is charmed for 24 hours and does not attack you.','Success: nothing happens.','It ends early if you or your friends hurt the animal.'],
     tip:'Works well together with Speak with Animals. Only works on real animals, not on monsters.', up:{ 2:'2 animals' } },
   { id:'water', g:1, t:'a', n:'Create or Destroy Water', en:'Wasser erschaffen oder zerstören', r:'9 m', d:'instant', sv:'none', c:'voice, gesture, water and sand',
     s:'Makes 40 litres of water or makes them vanish.',
@@ -171,8 +171,8 @@ const SPELLS = [
     tip:'Send it ahead before you open a door. It can also deliver touch spells like Cure Wounds for you.' },
   { id:'moon', g:2, t:'a', k:1, n:'Moonbeam', en:'Mondstrahl', r:'36 m, 1.5 m radius', d:'up to 1 minute', sv:'Constitution', c:'voice, gesture, a moonseed leaf',
     s:'A beam of light deals 2d10 damage, every round.',
-    how:['Choose a point in range. A beam 12 m high shines down on it.','Every creature inside rolls Constitution against 12. Friends too.','Fail: 2d10 radiant damage. Success: half damage.','It rolls again when the beam reaches it, when it walks in or when it ends its turn inside. Only once per turn.','On your next turns you can use your action to move the beam up to 18 m.'],
-    tip:'You can cast this in animal form. But stay out of the beam yourself: anyone in a changed shape who fails the roll turns back.', again:['Move the beam', 'a', 'Moonbeam: move it up to 18 m. Anyone it hits rolls Constitution against 12, or takes 2d10 damage.'] },
+    how:['Choose a point in range. A beam 12 m high shines down on it.','Every creature inside rolls Constitution against 13. Friends too.','Fail: 2d10 radiant damage. Success: half damage.','It rolls again when the beam reaches it, when it walks in or when it ends its turn inside. Only once per turn.','On your next turns you can use your action to move the beam up to 18 m.'],
+    tip:'You can cast this in animal form. But stay out of the beam yourself: anyone in a changed shape who fails the roll turns back.', again:['Move the beam', 'a', 'Moonbeam: move it up to 18 m. Anyone it hits rolls Constitution against 13, or takes 2d10 damage.'] },
   { id:'enhance', g:2, t:'a', k:1, n:'Enhance Ability', en:'Attribut verbessern', r:'touch', d:'up to 1 hour', sv:'none', c:'voice, gesture, fur or a feather',
     s:'A friend has advantage on one kind of check for an hour.',
     how:['Touch a person. You can also touch yourself.','Choose Strength, Dexterity, Intelligence, Wisdom or Charisma.','For up to 1 hour, that person has advantage on all ability and skill checks with it.','It does not work for attacks or saving throws.'],
@@ -183,11 +183,11 @@ const SPELLS = [
     tip:'Only costs a bonus action. A paralyzed friend is in great danger, so help them first.' },
   { id:'starry', g:0, t:'a', n:'Starry Wisp', en:'Sternenfunke', r:'18 m', d:'instant', sv:'none', c:'voice, gesture',
     s:'1d8 damage, and the target glows.',
-    how:['Choose a target in range.','Roll d20+4 against its Armor Class.','Hit: 1d8 radiant damage. Until the end of your next turn it glows and cannot be invisible.','Miss: nothing happens.'],
+    how:['Choose a target in range.','Roll d20+5 against its Armor Class.','Hit: 1d8 radiant damage. Until the end of your next turn it glows and cannot be invisible.','Miss: nothing happens.'],
     tip:'Your ranged attack, and it works in animal form too. If an enemy stands right next to you, you have disadvantage.' },
   { id:'thunder', g:0, t:'a', n:'Thunderclap', en:'Donnerschlag', r:'1.5 m around you', d:'instant', sv:'Constitution', c:'gesture',
     s:'1d6 damage to everyone next to you, friends too.',
-    how:['Every creature right next to you rolls Constitution against 12.','Fail: 1d6 thunder damage. Success: no damage.'],
+    how:['Every creature right next to you rolls Constitution against 13.','Fail: 1d6 thunder damage. Success: no damage.'],
     tip:'Worth it when two or more enemies are next to you. It can be heard 30 m away.' },
   { id:'element', g:0, t:'a', n:'Elementalism', en:'Elementarismus', r:'9 m', d:'instant', sv:'none', c:'voice, gesture',
     s:'Small harmless tricks with air, earth, fire and water.',
@@ -208,10 +208,10 @@ const OWN = {
   a: [
     { id:'bear', n:'Bear: claws and bite', en:'Bär: Krallen und Biss', s:'Two attacks in one action, d20+5 each.', x:'Only in bear form. Start with the claws: d20+5, on a hit 1d4+3 slashing damage, and a target up to horse size falls over. Then the bite: d20+5, on a hit 1d8+3 piercing damage. If the enemy is already on the ground, your bite has advantage.' },
     { n:'Staff', en:'Kampfstab', s:'d20+2 to hit, 1d6 damage. The enemy must be next to you.', x:'Bludgeoning damage. With both hands it is 1d8, but then you cannot hold your shield and your Armor Class is only 12.' },
-    { n:'Sickle', en:'Sichel', s:'d20+2 to hit, 1d4 damage. The enemy must be next to you.', x:'Slashing damage. Starry Wisp hits better and does more damage: d20+4 and 1d8.' }
+    { n:'Sickle', en:'Sichel', s:'d20+2 to hit, 1d4 damage. The enemy must be next to you.', x:'Slashing damage. Starry Wisp hits better and does more damage: d20+5 and 1d8.' }
   ],
   b: [
-    { id:'shape', n:'Wild Shape', en:'Tiergestalt', s:'Turn into a brown bear or a cat for up to 1 hour.', res:'wild', say:'You are an animal with Armor Class 15 and 9 extra HP. Take damage from those first.', x:'You get 9 extra hit points. Take damage from those first and only enter the rest on the left. You keep your own HP, your knowledge and your skills, and you can still talk. Your Armor Class is 15, movement and attacks come from the animal. In animal form you can only cast Cure Wounds, Moonbeam and Starry Wisp. A concentration spell that is already running continues. The Rules tab says what each animal can do.' },
+    { id:'shape', n:'Wild Shape', en:'Tiergestalt', s:'Turn into a brown bear or a cat for up to 1 hour.', res:'wild', say:'You are an animal with Armor Class 16 and 9 extra HP. Take damage from those first.', x:'You get 9 extra hit points. Take damage from those first and only enter the rest on the left. You keep your own HP, your knowledge and your skills, and you can still talk. Your Armor Class is 16, movement and attacks come from the animal. In animal form you can only cast Cure Wounds, Moonbeam and Starry Wisp. A concentration spell that is already running continues. The Rules tab says what each animal can do.' },
     { n:'Turn back', en:'Zurückverwandeln', s:'You end your animal form.', x:'It happens by itself when the hour is over or when you are incapacitated, for example at 0 HP.' },
     { n:'Lesser Restoration', s:'Ends blinded, deafened, paralyzed or poisoned.', open:'restore' },
     { n:'Jump', s:'Someone can jump 9 m far.', open:'jump' }
@@ -232,23 +232,23 @@ const WHEN = [
 
 // Attribut, Modifikator, [Name, fertiger Wert, wofür, 1 = geübt]. Alle 18 Fertigkeiten und 6 Rettungswürfe müssen drinstehen.
 const SKILLS = [
-  ['Wisdom 15', 2, [['Perception', 4, 'See, hear or smell something', 1], ['Survival', 4, 'Read tracks, find food', 1], ['Insight', 2, 'Notice when someone is lying'], ['Medicine', 2, 'Stabilise the dying, recognise diseases'], ['Animal Handling', 2, 'Calm and guide animals']]],
-  ['Intelligence 13', 1, [['Nature', 5, 'Plants, animals, weather', 1], ['Arcana', 3, 'Knowledge about magic'], ['History', 1, 'Knowledge about the past'], ['Investigation', 1, 'Find clues and put them together'], ['Religion', 1, 'Gods, rituals, symbols']]],
+  ['Wisdom 16', 3, [['Perception', 5, 'See, hear or smell something', 1], ['Survival', 5, 'Read tracks, find food', 1], ['Insight', 3, 'Notice when someone is lying'], ['Medicine', 3, 'Stabilise the dying, recognise diseases'], ['Animal Handling', 3, 'Calm and guide animals']]],
+  ['Intelligence 12', 1, [['Nature', 6, 'Plants, animals, weather', 1], ['Arcana', 4, 'Knowledge about magic'], ['History', 1, 'Knowledge about the past'], ['Investigation', 1, 'Find clues and put them together'], ['Religion', 1, 'Gods, rituals, symbols']]],
   ['Charisma 13', 1, [['Persuasion', 1, 'Win people over honestly, negotiate'], ['Deception', 1, 'Lie, bluff, disguise yourself'], ['Performance', 1, 'Music and acting'], ['Intimidation', 1, 'Threaten and put on pressure']]],
   ['Dexterity 12', 1, [['Acrobatics', 1, 'Balance, somersaults, break free'], ['Sleight of Hand', 1, 'Pick pockets, tricks with your hands'], ['Stealth', 1, 'Sneak and hide. As a cat: +4']]],
-  ['Strength 10', 0, [['Athletics', 0, 'Climb, jump, swim']]],
-  ['Saving throws', null, [['Wisdom', 4, 'Resist charms and fear, with advantage', 1], ['Intelligence', 3, 'With advantage', 1], ['Charisma', 1, 'With advantage'], ['Dexterity', 1, 'Dodge fireballs and traps'], ['Constitution', 0, 'Endure poison, keep concentration'], ['Strength', 0, '']]]
+  ['Strength 10', 0, [['Athletics', 2, 'Climb, jump, swim']]],
+  ['Saving throws', null, [['Wisdom', 5, 'Resist charms and fear, with advantage', 1], ['Intelligence', 3, 'With advantage', 1], ['Charisma', 1, 'With advantage'], ['Dexterity', 1, 'Dodge fireballs and traps'], ['Constitution', 0, 'Endure poison, keep concentration'], ['Strength', 0, '']]]
 ];
 
 const FEATURES = [
   ['Wild Shape', 'Bonus action, twice. A short rest gives you one use back, a long rest all of them. After a long rest you may swap one of your animals for another one. As a Moon druid you can turn into stronger animals than other druids.'],
-  ['As a brown bear', 'Armor Class 15, speed 12 m, climb 9 m, large, darkvision 18 m. Claws: d20+5, 1d4+3 damage, target falls over. Bite: d20+5, 1d8+3 damage. Both in one action. Your animal for fighting.'],
-  ['As a cat', 'Armor Class 15, speed and climb 12 m, tiny, darkvision 18 m. Stealth d20+4. Scratch: d20+4, 1 damage. Your animal for scouting, nobody suspects a cat.'],
-  ['Circle of the Moon', 'In animal form your Armor Class is 15 (13 + 2 Wisdom), and you get 9 extra hit points instead of 3.'],
+  ['As a brown bear', 'Armor Class 16, speed 12 m, climb 9 m, large, darkvision 18 m. Claws: d20+5, 1d4+3 damage, target falls over. Bite: d20+5, 1d8+3 damage. Both in one action. Your animal for fighting.'],
+  ['As a cat', 'Armor Class 16, speed and climb 12 m, tiny, darkvision 18 m. Stealth d20+4. Scratch: d20+4, 1 damage. Your animal for scouting, nobody suspects a cat.'],
+  ['Circle of the Moon', 'In animal form your Armor Class is 16 (13 + 3 Wisdom), and you get 9 extra hit points instead of 3.'],
   ['Moon spells', 'You always have Cure Wounds, Moonbeam and Starry Wisp ready. These are the only spells you can also cast in animal form.'],
   ['Wild Companion', 'You call an animal spirit. Costs a spell slot or a use of Wild Shape. It vanishes after your next long rest.'],
   ['Swapping spells', 'You pick six spells yourself and may change them after every long rest. Right now these are Create or Destroy Water, Fog Cloud, Jump, Animal Friendship, Enhance Ability and Lesser Restoration.'],
-  ['Primal Order: Magician', '+2 to Nature and Arcana, already included in the values. Plus one extra cantrip.'],
+  ['Primal Order: Magician', '+3 to Nature and Arcana, already included in the values. Plus one extra cantrip.'],
   ['Gnomish Cunning', 'Advantage on Intelligence, Wisdom and Charisma saving throws. That helps against most mind magic.'],
   ['Clockwork devices', 'Cast Prestidigitation for 10 minutes and you build a tiny device, such as a toy, a lighter or a music box. It can do one Prestidigitation trick. Anyone can set it off with a touch and a bonus action. It lasts 8 hours, breaks easily, and you can have three at a time.'],
   ['Armor Class 14', 'Leather armor 11 + 1 Dexterity + 2 shield. Without the shield 12.'],
